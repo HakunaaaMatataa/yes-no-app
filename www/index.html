@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Yes / No</title>
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+:root{--green:#00cc00;--red:#ff0000;--ink:#111;--bg:#fff;--d:min(62vw,31dvh)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Roboto,Arial,Helvetica,sans-serif;overflow:hidden;touch-action:manipulation}
+main{height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:max(12px,env(safe-area-inset-top)) 16px max(10px,env(safe-area-inset-bottom))}
+.logo{height:min(11dvh,96px);width:auto;flex:none}
+.stack{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;width:100%}
+.btn{position:relative;width:var(--d);height:var(--d);border-radius:50%;border:2px solid #0d2d5a;color:#000;font-size:calc(var(--d)*.30);font-weight:500;letter-spacing:.02em;cursor:pointer;display:grid;place-items:center;font-family:inherit;transition:transform .12s ease,box-shadow .12s ease;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.btn.yes{background:var(--green)}
+.btn.no{background:var(--red)}
+.btn:active,.btn.on{transform:scale(.94);box-shadow:0 3px 8px rgba(0,0,0,.22)}
+.btn:focus-visible{outline:4px solid #0d2d5a;outline-offset:6px}
+.btn::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:6px solid currentColor;opacity:0;pointer-events:none}
+.btn.on::after{animation:ring .7s ease-out}
+.yes::after{border-color:var(--green)}.no::after{border-color:var(--red)}
+@keyframes ring{from{opacity:.7;transform:scale(1)}to{opacity:0;transform:scale(1.35)}}
+.foot{height:min(5dvh,40px);width:auto;flex:none}
+@media (prefers-reduced-motion:reduce){.btn,.btn::after{transition:none;animation:none!important}}
+@media (orientation:landscape) and (max-height:520px){
+ :root{--d:min(36dvh,30vw)}
+ main{flex-direction:row;flex-wrap:wrap;justify-content:center;align-content:center;gap:6px 24px}
+ .stack{flex-direction:row;flex:0 0 auto;width:auto;gap:8vw}
+ .logo{height:18dvh}.foot{flex-basis:100%;height:7dvh;object-fit:contain}
+}
+</style>
+</head>
+<body>
+<main>
+ <img class="logo" src="img/logo.png" alt="Logo">
+ <div class="stack">
+  <button class="btn yes" id="yes" aria-label="Yes">YES</button>
+  <button class="btn no" id="no" aria-label="No">NO</button>
+ </div>
+ <img class="foot" src="img/powered.png" alt="Powered by HakunaMatata">
+</main>
+<script>
+(function(){
+  var SRC={yes:"audio/yes.mp3",no:"audio/no.mp3"};
+  var snd={};
+  Object.keys(SRC).forEach(function(k){var a=new Audio(SRC[k]);a.preload="auto";snd[k]=a;});
+  function play(k){
+    Object.keys(snd).forEach(function(o){snd[o].pause();snd[o].currentTime=0;});
+    var p=snd[k].play(); if(p&&p.catch)p.catch(function(){});
+    var b=document.getElementById(k);b.classList.remove("on");void b.offsetWidth;b.classList.add("on");
+    if(navigator.vibrate)try{navigator.vibrate(25)}catch(e){}
+  }
+  ["yes","no"].forEach(function(k){
+    var b=document.getElementById(k);
+    b.addEventListener("pointerdown",function(e){e.preventDefault();play(k);});
+    b.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();play(k);}});
+  });
+  if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){
+    window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});
+  }
+})();
+</script>
+</body>
+</html>
