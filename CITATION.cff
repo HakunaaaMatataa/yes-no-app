@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Yes/No Voice App"
+version: "1.0.1"
+doi: "10.5281/zenodo.24634305"
+abstract: "A prototype Android app that speaks 'Yes' or 'No' at the tap of a button. Part of the work for Guru Puja 2027, also to be used to help people in need."
+authors:
+  - family-names: "Subramanian"
+    given-names: "Vinod"
+    orcid: "https://orcid.org/0009-0003-3026-340X"
+    affiliation: "Faculty of Disability Management and Special Education (FDMSE), Ramakrishna Mission Vivekananda Educational and Research Institute (RKMVERI), Coimbatore Campus"
