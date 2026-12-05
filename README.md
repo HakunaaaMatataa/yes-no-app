@@ -8,6 +8,12 @@ An Android app that speaks "Yes" or "No" at the tap of a button.
 
 **DOI:** [10.5281/zenodo.24634305](https://doi.org/10.5281/zenodo.24634305)
 
+## Project
+
+This app is part of the work for **Guru Puja 2027**. It will also be used to help people in need.
+
+At Ramakrishna Mission Vidyalaya (part of RKMVERI), Coimbatore, Guru Puja is the annual public celebration of the birthday of Bhagavan Sri Ramakrishna, held on the first Sunday of January. The next celebration is on 3 January 2027.
+
 ## What the app does
 
 1. Tap the green **YES** button to hear a recorded "Yes"
